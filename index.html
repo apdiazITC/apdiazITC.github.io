@@ -59,14 +59,21 @@
 	
 	//'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 	
-	var baselayer = L.tileLayer('https://www.ign.es/wmts/ign-base?service=WMTS&request=GetTile&version=1.0.0&style=default&tilematrixset=GoogleMapsCompatible&format=image/jpeg&layer=IGNBaseTodo&TileMatrix={z}&TileRow={y}&TileCol={x}', {
+	//var baselayer = L.tileLayer('https://www.ign.es/wmts/ign-base?service=WMTS&request=GetTile&version=1.0.0&style=default&tilematrixset=GoogleMapsCompatible&format=image/jpeg&layer=IGNBaseTodo&TileMatrix={z}&TileRow={y}&TileCol={x}', {
+	//	minZoom: 8,
+	//	maxZoom: 10,
+	//	bounds: bounds,
+	//	attribution: '© Instituto Geográfico Nacional de España'
+	//}).addTo(map);
+	
+	var baselayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
 		minZoom: 8,
 		maxZoom: 10,
 		bounds: bounds,
-		attribution: '© Instituto Geográfico Nacional de España'
+		attribution: 'Tiles © Esri, HERE, Garmin, © OpenStreetMap contributors'
 	}).addTo(map);
-	
-		var state = 0;
+		
+	var state = 0;
 	
 	L.Control.Watermark = L.Control.extend({
 		options: {
